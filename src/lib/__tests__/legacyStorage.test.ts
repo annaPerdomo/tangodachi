@@ -8,7 +8,7 @@ describe('migrateLegacyStorage', () => {
     sessionStorage.clear();
   });
 
-  it('moves every legacy key style to the tangodachi prefix and removes the old key', () => {
+  it('copies every legacy key style to the tangodachi prefix and keeps the old key', () => {
     localStorage.setItem('kannanao-color-scheme', 'forest');
     localStorage.setItem('kannanao:buddy-position', '{"left":1}');
     localStorage.setItem('kannanao_embed_theme', 'dark');
@@ -20,8 +20,7 @@ describe('migrateLegacyStorage', () => {
     expect(localStorage.getItem('tangodachi:buddy-position')).toBe('{"left":1}');
     expect(localStorage.getItem('tangodachi_embed_theme')).toBe('dark');
     expect(sessionStorage.getItem('tangodachi:practice-chain')).toBe('{}');
-    expect(localStorage.getItem('kannanao-color-scheme')).toBeNull();
-    expect(sessionStorage.getItem('kannanao:practice-chain')).toBeNull();
+    expect(localStorage.getItem('kannanao-color-scheme')).toBe('forest');
   });
 
   it('keeps a value already saved under the new key', () => {
@@ -31,7 +30,6 @@ describe('migrateLegacyStorage', () => {
     migrateLegacyStorage();
 
     expect(localStorage.getItem('tangodachi-color-scheme')).toBe('midnight');
-    expect(localStorage.getItem('kannanao-color-scheme')).toBeNull();
   });
 
   it('leaves unrelated keys alone', () => {

@@ -11,11 +11,13 @@ function migrateStore(store: Storage): void {
     const newKey = CURRENT_PREFIX + oldKey.slice(LEGACY_PREFIX.length);
     const value = store.getItem(oldKey);
     if (value !== null && store.getItem(newKey) === null) store.setItem(newKey, value);
-    store.removeItem(oldKey);
   }
 }
 
-/** Moves pre-rebrand `kannanao*` keys to `tangodachi*`, so saved settings survive the rename. Safe to repeat. */
+/**
+ * Copies pre-rebrand `kannanao*` keys to `tangodachi*`; old keys are left so a rollback keeps its data.
+ * Remove this (and delete the old keys) once devices have loaded a release from 2026-12 or later.
+ */
 export function migrateLegacyStorage(): void {
   if (typeof window === 'undefined') return;
   for (const getStore of [() => window.localStorage, () => window.sessionStorage]) {
