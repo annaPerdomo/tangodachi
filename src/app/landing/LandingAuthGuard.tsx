@@ -7,7 +7,7 @@ import { sb } from '@/lib/supabase';
 // Reload once if a session appears while the landing is at /
 // (prevents signed-in users from seeing the Router-Cache stale landing).
 // Must stay client-only so the landing stays statically prerendered.
-const RELOAD_GUARD_KEY = 'kannanao-landing-auth-reload';
+const RELOAD_GUARD_KEY = 'tangodachi-landing-auth-reload';
 
 function reloadOnce() {
   try {

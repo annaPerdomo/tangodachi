@@ -15,7 +15,7 @@ It already exists, is private, holds this workflow, and has its three variables 
 The one remaining secret, `SUPABASE_DB_PASSWORD`, is set by
 `ops/backup/setup-credentials.sh` in the app repo.
 
-The workflow checks out `annaPerdomo/kannanao` at `main` to get the backup scripts, so it needs no
+The workflow checks out `annaPerdomo/tangodachi` at `main` to get the backup scripts, so it needs no
 token for that step — the app repo is public. It also means **the scripts must be on `main`** for
 the nightly job to run.
 

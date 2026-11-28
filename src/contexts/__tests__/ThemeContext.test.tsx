@@ -92,11 +92,11 @@ describe('ThemeContext / AppThemeProvider', () => {
       fireEvent.click(screen.getByText('Switch to Midnight'));
     });
 
-    expect(localStorage.getItem('kannanao-color-scheme')).toBe('midnight');
+    expect(localStorage.getItem('tangodachi-color-scheme')).toBe('midnight');
   });
 
   it('should hydrate from localStorage on mount', () => {
-    localStorage.setItem('kannanao-color-scheme', 'forest');
+    localStorage.setItem('tangodachi-color-scheme', 'forest');
 
     renderWithProviders(
       <AppThemeProvider>
@@ -140,7 +140,7 @@ describe('ThemeContext / AppThemeProvider', () => {
         fireEvent.click(screen.getByText('Preview Galaxy'));
       });
 
-      expect(localStorage.getItem('kannanao-color-scheme')).toBeNull();
+      expect(localStorage.getItem('tangodachi-color-scheme')).toBeNull();
       expect(mockUpdateColorScheme).not.toHaveBeenCalled();
     });
 

@@ -1,6 +1,6 @@
 export type ReadingInputMode = 'tiles' | 'typed';
 
-const STORAGE_KEY = 'kannanao:reading-input';
+const STORAGE_KEY = 'tangodachi:reading-input';
 
 /** Remembered answer style. Tiles are the default — they need no keyboard. */
 export function loadInputMode(): ReadingInputMode {

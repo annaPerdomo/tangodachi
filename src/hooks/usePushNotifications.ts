@@ -85,7 +85,7 @@ export function __resetPushSyncForTests(): void {
 // function invocation per visit for nothing. Remember the last *successful*
 // sync per endpoint and skip the upsert for a day. Failures are never
 // stamped, so a failed save retries on the next load as before.
-const SYNC_STAMP_KEY = 'kannanao:push-synced';
+const SYNC_STAMP_KEY = 'tangodachi:push-synced';
 const SYNC_STAMP_TTL_MS = 24 * 60 * 60 * 1000;
 
 function recentlySynced(endpoint: string): boolean {
@@ -136,7 +136,7 @@ function detectIOSBrowser(): boolean {
 // Last verified subscription state. Lets the UI decide instantly whether to
 // show the enable prompt — checking the real state needs an active service
 // worker, which can take a minute to install on a device's first visit.
-const SUBSCRIBED_CACHE_KEY = 'kannanao:push-subscribed';
+const SUBSCRIBED_CACHE_KEY = 'tangodachi:push-subscribed';
 
 function readCachedSubscribed(): boolean {
   if (typeof window === 'undefined' || typeof Notification === 'undefined') return false;

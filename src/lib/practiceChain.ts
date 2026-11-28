@@ -79,7 +79,7 @@ export interface PracticeChainState {
   cardCount: number | null;
 }
 
-export const CHAIN_STORAGE_KEY = 'kannanao:practice-chain';
+export const CHAIN_STORAGE_KEY = 'tangodachi:practice-chain';
 
 function readLegs(value: unknown): ChainLeg[] | null {
   if (!Array.isArray(value)) return null;

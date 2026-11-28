@@ -113,7 +113,7 @@ describe('usePushNotifications', () => {
 
   it('skips the mount re-upsert when the endpoint was synced within 24h', async () => {
     localStorage.setItem(
-      'kannanao:push-synced',
+      'tangodachi:push-synced',
       JSON.stringify({ endpoint: mockSubscription.endpoint, at: Date.now() }),
     );
     mockPushManager.getSubscription.mockResolvedValueOnce(mockSubscription);
@@ -124,7 +124,7 @@ describe('usePushNotifications', () => {
 
   it('still re-upserts when the sync stamp is stale or for another endpoint', async () => {
     localStorage.setItem(
-      'kannanao:push-synced',
+      'tangodachi:push-synced',
       JSON.stringify({ endpoint: 'https://push.example.com/other', at: Date.now() }),
     );
     mockPushManager.getSubscription.mockResolvedValueOnce(mockSubscription);
@@ -184,7 +184,7 @@ describe('usePushNotifications', () => {
     const { result } = renderHook(() => usePushNotifications());
     await waitFor(() => expect(result.current.initializing).toBe(false));
     expect(result.current.isSubscribed).toBe(false);
-    expect(localStorage.getItem('kannanao:push-subscribed')).toBeNull();
+    expect(localStorage.getItem('tangodachi:push-subscribed')).toBeNull();
   });
 
   it('registers the service worker itself when none exists', async () => {
@@ -232,7 +232,7 @@ describe('usePushNotifications', () => {
   });
 
   it('starts subscribed from cache when permission is granted', async () => {
-    localStorage.setItem('kannanao:push-subscribed', '1');
+    localStorage.setItem('tangodachi:push-subscribed', '1');
     Object.defineProperty(globalThis, 'Notification', {
       value: { permission: 'granted', requestPermission: vi.fn() },
       writable: true,
@@ -246,7 +246,7 @@ describe('usePushNotifications', () => {
   });
 
   it('ignores the subscribed cache when permission is not granted', async () => {
-    localStorage.setItem('kannanao:push-subscribed', '1');
+    localStorage.setItem('tangodachi:push-subscribed', '1');
 
     const { result } = renderHook(() => usePushNotifications());
     expect(result.current.isSubscribed).toBe(false);

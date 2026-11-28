@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import Snackbar from '@mui/material/Snackbar';
 import { useEffect, useState } from 'react';
 
-const RELOAD_FLAG = 'kannanao:chunk-reloaded';
+const RELOAD_FLAG = 'tangodachi:chunk-reloaded';
 
 /**
  * Detects the errors thrown when the browser can't load a JS/CSS chunk — the
