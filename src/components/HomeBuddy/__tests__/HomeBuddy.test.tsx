@@ -155,7 +155,7 @@ describe('HomeBuddy', () => {
     fireEvent.pointerUp(el, { clientX: 180, clientY: 160, pointerId: 1 });
 
     // jsdom measures the widget at 0×0, so the drop is the bare pointer delta.
-    expect(JSON.parse(localStorage.getItem('kannanao:buddy-position') ?? 'null')).toEqual({
+    expect(JSON.parse(localStorage.getItem('tangodachi:buddy-position') ?? 'null')).toEqual({
       left: 80,
       bottom: 708,
     });
@@ -179,7 +179,7 @@ describe('HomeBuddy', () => {
     fireEvent.pointerCancel(el, { clientX: 180, clientY: 160, pointerId: 1 });
 
     expect(el.style.transform).toBe('');
-    expect(localStorage.getItem('kannanao:buddy-position')).toBeNull();
+    expect(localStorage.getItem('tangodachi:buddy-position')).toBeNull();
     tap(el);
     await waitFor(() => expect(petBuddy).toHaveBeenCalledTimes(1));
   });
@@ -193,7 +193,7 @@ describe('HomeBuddy', () => {
     fireEvent.pointerMove(el, { clientX: 500, clientY: 500, pointerId: 2 });
     fireEvent.pointerUp(el, { clientX: 180, clientY: 160, pointerId: 1 });
 
-    expect(JSON.parse(localStorage.getItem('kannanao:buddy-position') ?? 'null')).toEqual({
+    expect(JSON.parse(localStorage.getItem('tangodachi:buddy-position') ?? 'null')).toEqual({
       left: 80,
       bottom: 708,
     });
@@ -211,7 +211,7 @@ describe('HomeBuddy', () => {
   });
 
   it('restores the stored spot on mount, pulled back inside the viewport', () => {
-    localStorage.setItem('kannanao:buddy-position', JSON.stringify({ left: 5000, bottom: 5000 }));
+    localStorage.setItem('tangodachi:buddy-position', JSON.stringify({ left: 5000, bottom: 5000 }));
     const { container } = render(<HomeBuddy buddyKey="tango" />);
     const style = getComputedStyle(container.firstChild as Element);
     expect(style.left).toBe('1016px');
@@ -219,7 +219,7 @@ describe('HomeBuddy', () => {
   });
 
   it('re-clamps after the iPad is rotated', () => {
-    localStorage.setItem('kannanao:buddy-position', JSON.stringify({ left: 900, bottom: 700 }));
+    localStorage.setItem('tangodachi:buddy-position', JSON.stringify({ left: 900, bottom: 700 }));
     const { container } = render(<HomeBuddy buddyKey="tango" />);
     expect(getComputedStyle(container.firstChild as Element).left).toBe('900px');
 

@@ -27,7 +27,7 @@ describe('bonusRound', () => {
   });
 
   it('reads 0 for a corrupt stored value', () => {
-    window.localStorage.setItem('kannanao:bonus-rounds', '{not json');
+    window.localStorage.setItem('tangodachi:bonus-rounds', '{not json');
     expect(bonusRoundsToday(TODAY)).toBe(0);
   });
 

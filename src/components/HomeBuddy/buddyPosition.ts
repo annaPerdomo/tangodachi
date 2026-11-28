@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'kannanao:buddy-position';
+const STORAGE_KEY = 'tangodachi:buddy-position';
 
 export const EDGE_MARGIN = 8;
 

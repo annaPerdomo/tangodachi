@@ -16,7 +16,7 @@ import { LAYOUT } from '@/theme';
 
 import { TravelPhrase } from './TravelPhrase';
 
-const STORAGE_KEY = 'kannanao-emergency-card';
+const STORAGE_KEY = 'tangodachi-emergency-card';
 
 interface EmergencyInfo {
   hotelName: string;

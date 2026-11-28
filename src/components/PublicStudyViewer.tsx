@@ -55,8 +55,8 @@ const SLIDE_DURATION_MS = 260;
 const CARD_W = 480;
 const CARD_H = 300;
 
-const THEME_STORAGE_KEY = 'kannanao_embed_theme';
-const THEME_CHANNEL_NAME = 'kannanao_embed_theme';
+const THEME_STORAGE_KEY = 'tangodachi_embed_theme';
+const THEME_CHANNEL_NAME = 'tangodachi_embed_theme';
 
 // Murasaki is the default — violet/purple aesthetic has the broadest appeal
 // across college students (study vibes, gender-neutral, Gen Z aesthetic)

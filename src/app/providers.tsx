@@ -10,6 +10,10 @@ import { AppThemeProvider } from '@/contexts/ThemeContext';
 import { useStaleTabReload } from '@/hooks/useStaleTabReload';
 import type { Locale } from '@/i18n/config';
 import type { InitialAuth, InitialShop } from '@/lib/dbMappers';
+import { migrateLegacyStorage } from '@/lib/legacyStorage';
+
+// Module scope so it runs before any provider or page reads a renamed key.
+migrateLegacyStorage();
 
 export default function Providers({
   children,

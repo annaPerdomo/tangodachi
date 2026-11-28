@@ -3,12 +3,8 @@
  * every display surface that imports these constants (titles, metadata, footer,
  * wordmarks, structured data, etc.).
  *
- * NOTE: A handful of internal identifiers intentionally do NOT derive from this file
- * because changing them would break existing data or auth:
- *   - the `kannanao.local` auth email domain (member/admin logins are stored against it)
- *   - the `kannanao-*` / `kannanao:` localStorage & sessionStorage keys (saved theme,
- *     calendar todos, push state, embed theme, dismissal flags)
- * Those are kept as legacy values on purpose. See AuthContext / ThemeContext / etc.
+ * NOTE: the `kannanao.local` auth email domain is kept on purpose: every member/admin
+ * login is stored against it in Supabase auth, so renaming it locks everyone out.
  */
 
 /** The user-facing app name. */

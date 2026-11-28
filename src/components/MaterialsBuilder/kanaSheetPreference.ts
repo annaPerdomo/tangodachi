@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'kannanao:materials-kana-sheet';
+const STORAGE_KEY = 'tangodachi:materials-kana-sheet';
 
 export function loadKanaSheetPreference(): boolean {
   if (typeof window === 'undefined') return true;

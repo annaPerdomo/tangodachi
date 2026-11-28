@@ -155,13 +155,13 @@ describe('ReadingMode', () => {
     await waitFor(() => expect(screen.getByText('猫')).toBeInTheDocument());
     switchToTyping();
 
-    expect(localStorage.getItem('kannanao:reading-input')).toBe('typed');
+    expect(localStorage.getItem('tangodachi:reading-input')).toBe('typed');
     fireEvent.click(screen.getByText('Use tiles instead'));
-    expect(localStorage.getItem('kannanao:reading-input')).toBe('tiles');
+    expect(localStorage.getItem('tangodachi:reading-input')).toBe('tiles');
   });
 
   it('opens in the remembered typed mode', async () => {
-    localStorage.setItem('kannanao:reading-input', 'typed');
+    localStorage.setItem('tangodachi:reading-input', 'typed');
     renderMode();
 
     expect(await screen.findByRole('textbox')).toBeInTheDocument();

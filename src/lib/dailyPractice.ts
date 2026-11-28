@@ -227,7 +227,7 @@ export function estimateMinutes(
   return Math.max(1, Math.round(review + rest));
 }
 
-const ROUND_KEY = 'kannanao:daily-practice-round';
+const ROUND_KEY = 'tangodachi:daily-practice-round';
 
 /** sessionStorage on purpose: a fresh tab restarting the rotation at the first deck is fine. */
 export function readDailyRound(today: string): number {

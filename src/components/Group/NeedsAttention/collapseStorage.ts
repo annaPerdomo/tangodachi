@@ -1,4 +1,4 @@
-const STORAGE_PREFIX = 'kannanao:group-attention-collapsed:';
+const STORAGE_PREFIX = 'tangodachi:group-attention-collapsed:';
 
 /** Keyed per group, not globally: the panel is worth watching in some groups and not others. */
 export function loadCollapsed(groupId: string): boolean {

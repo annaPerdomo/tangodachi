@@ -91,7 +91,7 @@ export function getEntryTypeName(type: EntryType, t: (key: string) => string): s
   return DEFAULT_ENTRY_TYPE_IDS.has(type.id) ? t(type.id) : type.name;
 }
 
-export const CALENDAR_ENTRIES_KEY = 'kannanao-calendar-entries';
+export const CALENDAR_ENTRIES_KEY = 'tangodachi-calendar-entries';
 
 export function randomCelebration(): CelebrationKey {
   return CELEBRATION_KEYS[Math.floor(Math.random() * CELEBRATION_KEYS.length)];

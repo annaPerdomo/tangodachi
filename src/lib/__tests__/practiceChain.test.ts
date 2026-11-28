@@ -93,19 +93,19 @@ describe('chain state storage', () => {
   });
 
   it('ignores an unreadable entry instead of throwing', () => {
-    window.sessionStorage.setItem('kannanao:practice-chain', '{not json');
+    window.sessionStorage.setItem('tangodachi:practice-chain', '{not json');
     expect(readChainState()).toBeNull();
   });
 
   it('ignores an entry missing the fields a chain needs', () => {
-    window.sessionStorage.setItem('kannanao:practice-chain', JSON.stringify({ deckId: 'd1' }));
+    window.sessionStorage.setItem('tangodachi:practice-chain', JSON.stringify({ deckId: 'd1' }));
     expect(readChainState()).toBeNull();
   });
 
   // An assignment quest with no assignment has nothing to complete or grade.
   it('ignores a quest that lost its assignment', () => {
     window.sessionStorage.setItem(
-      'kannanao:practice-chain',
+      'tangodachi:practice-chain',
       JSON.stringify({ kind: 'assignment', deckId: 'd1', index: 0 }),
     );
     expect(readChainState()).toBeNull();
@@ -113,7 +113,7 @@ describe('chain state storage', () => {
 
   it('defaults the optional fields when they are absent', () => {
     window.sessionStorage.setItem(
-      'kannanao:practice-chain',
+      'tangodachi:practice-chain',
       JSON.stringify({ kind: 'mixed', deckId: 'd1', index: 0 }),
     );
     expect(readChainState()).toEqual({
@@ -131,7 +131,7 @@ describe('chain state storage', () => {
 
   it('throws away a half-written plan rather than run a wrong one', () => {
     window.sessionStorage.setItem(
-      'kannanao:practice-chain',
+      'tangodachi:practice-chain',
       JSON.stringify({ kind: 'mixed', deckId: 'd1', index: 0, legs: [{ step: 'practice' }] }),
     );
     expect(readChainState()?.legs).toBeNull();
@@ -175,7 +175,7 @@ describe('daily chain', () => {
 
   it('drops a daily chain that lost its plan', () => {
     window.sessionStorage.setItem(
-      'kannanao:practice-chain',
+      'tangodachi:practice-chain',
       JSON.stringify({ kind: 'daily', deckId: 'd1', index: 0, legs: null }),
     );
     expect(readChainState()).toBeNull();
@@ -202,7 +202,7 @@ describe('daily chain', () => {
 
   it('drops a daily chain whose kana leg has a non-string set', () => {
     window.sessionStorage.setItem(
-      'kannanao:practice-chain',
+      'tangodachi:practice-chain',
       JSON.stringify({
         kind: 'daily',
         deckId: '',

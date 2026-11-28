@@ -2,7 +2,7 @@ export const MAX_BONUS_ROUNDS = 3;
 export const BONUS_ROUND_CARDS = 15;
 export const BONUS_XP = 50;
 
-const STORAGE_KEY = 'kannanao:bonus-rounds';
+const STORAGE_KEY = 'tangodachi:bonus-rounds';
 
 interface BonusRoundRecord {
   date: string;

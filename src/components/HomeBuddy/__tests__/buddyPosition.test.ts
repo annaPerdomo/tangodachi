@@ -82,9 +82,9 @@ describe('stored position', () => {
   });
 
   it('ignores junk rather than positioning the buddy at NaN', () => {
-    localStorage.setItem('kannanao:buddy-position', '{"left":"x"}');
+    localStorage.setItem('tangodachi:buddy-position', '{"left":"x"}');
     expect(readStoredPosition()).toBeNull();
-    localStorage.setItem('kannanao:buddy-position', 'not json');
+    localStorage.setItem('tangodachi:buddy-position', 'not json');
     expect(readStoredPosition()).toBeNull();
   });
 });

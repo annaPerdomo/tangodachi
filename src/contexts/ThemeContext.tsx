@@ -29,9 +29,9 @@ type ViewTransitionDocument = Document & {
 const themeTransitionStyles = {
   '::view-transition-old(root)': { animation: 'none' },
   '::view-transition-new(root)': {
-    animation: 'kannanao-theme-roll-in 620ms cubic-bezier(0.4, 0, 0.2, 1)',
+    animation: 'tangodachi-theme-roll-in 620ms cubic-bezier(0.4, 0, 0.2, 1)',
   },
-  '@keyframes kannanao-theme-roll-in': {
+  '@keyframes tangodachi-theme-roll-in': {
     from: { clipPath: 'circle(0% at 92% 6%)' },
     to: { clipPath: 'circle(140% at 92% 6%)' },
   },
@@ -39,7 +39,7 @@ const themeTransitionStyles = {
 
 export type { ColorScheme };
 
-const STORAGE_KEY = 'kannanao-color-scheme';
+const STORAGE_KEY = 'tangodachi-color-scheme';
 const VALID_SCHEMES: ColorScheme[] = [
   'sakura',
   'murasaki',

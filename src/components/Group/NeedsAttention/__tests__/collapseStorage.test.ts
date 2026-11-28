@@ -26,7 +26,7 @@ describe('collapseStorage', () => {
     saveCollapsed('group-1', true);
     saveCollapsed('group-1', false);
     expect(loadCollapsed('group-1')).toBe(false);
-    expect(localStorage.getItem('kannanao:group-attention-collapsed:group-1')).toBeNull();
+    expect(localStorage.getItem('tangodachi:group-attention-collapsed:group-1')).toBeNull();
   });
 
   it('treats blocked storage as expanded instead of throwing', () => {
